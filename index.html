@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculadora empresarial - herramienta de cálculo rápida y elegante">
+  <title>Calculadora Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="background-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="calculator-container">
+    <div class="calculator" id="calculator">
+      <header class="calc-header">
+        <span class="calc-title">Calculadora Pro</span>
+        <button class="history-toggle" id="historyToggle" title="Historial">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="display-area">
+        <div class="expression" id="expression"></div>
+        <div class="display" id="display">0</div>
+      </div>
+
+      <div class="history-panel" id="historyPanel">
+        <div class="history-header">
+          <span>Historial</span>
+          <button class="clear-history" id="clearHistory">Limpiar</button>
+        </div>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">Sin operaciones aún</p>
+        </div>
+      </div>
+
+      <div class="buttons-grid">
+        <button class="btn btn-function" data-action="clear">AC</button>
+        <button class="btn btn-function" data-action="backspace">⌫</button>
+        <button class="btn btn-function" data-action="percent">%</button>
+        <button class="btn btn-operator" data-action="divide">÷</button>
+
+        <button class="btn btn-number" data-action="7">7</button>
+        <button class="btn btn-number" data-action="8">8</button>
+        <button class="btn btn-number" data-action="9">9</button>
+        <button class="btn btn-operator" data-action="multiply">×</button>
+
+        <button class="btn btn-number" data-action="4">4</button>
+        <button class="btn btn-number" data-action="5">5</button>
+        <button class="btn btn-number" data-action="6">6</button>
+        <button class="btn btn-operator" data-action="subtract">−</button>
+
+        <button class="btn btn-number" data-action="1">1</button>
+        <button class="btn btn-number" data-action="2">2</button>
+        <button class="btn btn-number" data-action="3">3</button>
+        <button class="btn btn-operator" data-action="add">+</button>
+
+        <button class="btn btn-number btn-zero" data-action="0">0</button>
+        <button class="btn btn-number" data-action="decimal">.</button>
+        <button class="btn btn-equals" data-action="equals">=</button>
+      </div>
+    </div>
+    <p class="footer-text">Usa el teclado numérico ⌨️</p>
+  </main>
+
+  <script src="calculator.js"></script>
+</body>
+</html>
