@@ -1,6 +1,7 @@
 /**
- * Calculadora Pro - Calculator Engine
+ * Calculadora Pro - Calculator Engine v1.2
  * Soporta teclado numérico, operaciones básicas y porcentaje.
+ * Formato numérico: separador de miles = punto | separador decimal = coma (convención AR)
  */
 (function () {
   'use strict';
@@ -30,17 +31,24 @@
     display.classList.toggle('shrink', currentValue.length > 10);
   }
 
+  /**
+   * Formato argentino: miles con punto, decimal con coma.
+   * Ej: 23232.45 → "23.232,45" | 0.5 → "0,5" | 1000 → "1.000"
+   */
   function formatNumber(value) {
     if (value === 'Error') return 'Error';
-    if (value.includes('.')) {
-      const [intPart, decPart] = value.split('.');
-      // Separador de miles: punto | Separador decimal: coma (convención AR)
-      return Number(intPart).toLocaleString('es-AR') + ',' + decPart;
-    }
-    if (!isNaN(value) && value !== '') {
-      return Number(value).toLocaleString('es-AR');
-    }
-    return value;
+    if (value === '' || value === null) return '0';
+
+    const hasDecimal = String(value).includes('.');
+    const [intPart, decPart] = hasDecimal
+      ? String(value).split('.')
+      : [String(value), null];
+
+    // Separador de miles: punto  (regex inserta '.' cada 3 dígitos desde la derecha)
+    const intFormatted = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+
+    // Separador decimal: coma
+    return hasDecimal ? intFormatted + ',' + decPart : intFormatted;
   }
 
   function updateExpression() {
