@@ -34,7 +34,8 @@
     if (value === 'Error') return 'Error';
     if (value.includes('.')) {
       const [intPart, decPart] = value.split('.');
-      return Number(intPart).toLocaleString('es-AR') + '.' + decPart;
+      // Separador de miles: punto | Separador decimal: coma (convención AR)
+      return Number(intPart).toLocaleString('es-AR') + ',' + decPart;
     }
     if (!isNaN(value) && value !== '') {
       return Number(value).toLocaleString('es-AR');
@@ -264,6 +265,7 @@
   const keyMap = {
     '0': '0', '1': '1', '2': '2', '3': '3', '4': '4',
     '5': '5', '6': '6', '7': '7', '8': '8', '9': '9',
+    // Tanto el punto del teclado numérico como la coma activan el decimal
     '.': 'decimal', ',': 'decimal',
     '+': 'add', '-': 'subtract', '*': 'multiply', '/': 'divide',
     'Enter': 'equals', '=': 'equals',
