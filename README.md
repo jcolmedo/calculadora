@@ -50,6 +50,3 @@ Calculadora/
 └── README.md       # Este archivo
 ```
 
-## 📄 Licencia
-
-Uso interno empresarial.
